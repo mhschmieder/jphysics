@@ -124,8 +124,7 @@ public final class PhysicsConstants {
     public static final double ACCELERATION_OF_GRAVITY_METERS_PER_SECOND_SQUARED
             = 9.807d;
 
-    // NOTE: The constructor is disabled, since this is a static utilities
-    // class.
+    // NOTE: The constructor is disabled, as this is a static constants class.
     private PhysicsConstants() {
     }
 }
