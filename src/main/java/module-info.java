@@ -34,8 +34,8 @@ module jphysics {
     exports com.mhschmieder.jphysics.classical;
     exports com.mhschmieder.jphysics.measure;
     exports com.mhschmieder.jphysics.util;
-    requires commons.math3;
     requires jcommons;
     requires jmath;
     requires hipparchus.geometry;
+    requires hipparchus.core;
 }

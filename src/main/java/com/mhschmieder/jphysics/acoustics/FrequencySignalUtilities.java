@@ -32,8 +32,7 @@ package com.mhschmieder.jphysics.acoustics;
 
 import com.mhschmieder.jcommons.text.NumberFormatUtilities;
 import com.mhschmieder.jmath.util.AngleManagement;
-import com.mhschmieder.jmath.util.MathConstants;
-import org.apache.commons.math3.complex.Complex;
+import org.hipparchus.complex.Complex;
 
 import java.text.NumberFormat;
 
@@ -61,8 +60,9 @@ public final class FrequencySignalUtilities {
 
     // Convert magnitude (the square root of the sum of the squares of the real
     // and imaginary parts of a complex value) from linear to decibels.
-    public static double convertComplexValueToDecibels( final Complex complexValue ) {
-        return convertMagnitudeToDecibels( complexValue.abs() );
+    public static double convertComplexValueToDecibels(
+            final Complex complexValue ) {
+        return convertMagnitudeToDecibels( complexValue.abs().getRealPart() );
     }
 
     // Convert magnitude (the square root of the sum of the squares of the real
@@ -340,8 +340,9 @@ public final class FrequencySignalUtilities {
     }
 
     // Get the angular frequency in radians based on the frequency in Hertz.
-    public static double getAngularFrequencyRadians( final double frequencyHz ) {
-        return MathConstants.TWO_PI * frequencyHz;
+    public static double getAngularFrequencyRadians(
+            final double frequencyHz ) {
+        return StrictMath.TAU * frequencyHz;
     }
 
     // Convert a bandwidth to a quality factor ratio (aka Q).
