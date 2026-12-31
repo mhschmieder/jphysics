@@ -31,7 +31,6 @@
 package com.mhschmieder.jphysics.measure;
 
 import com.mhschmieder.jphysics.PhysicsConstants;
-import org.apache.commons.math3.util.FastMath;
 
 import java.util.Locale;
 
@@ -59,12 +58,12 @@ public enum Altitude {
         final String distanceUnitString = distanceUnit.label();
 
         final int lowAltitude
-                = ( int ) FastMath.round( DistanceConversion.convertDistance(
+                = ( int ) StrictMath.round( DistanceConversion.convertDistance(
                 PhysicsConstants.ALTITUDE_LOW_METERS,
                 DistanceUnit.METERS,
                 distanceUnit ) );
         final int highAltitude
-                = ( int ) FastMath.round( DistanceConversion.convertDistance(
+                = ( int ) StrictMath.round( DistanceConversion.convertDistance(
                 PhysicsConstants.ALTITUDE_HIGH_METERS,
                 DistanceUnit.METERS,
                 distanceUnit ) );

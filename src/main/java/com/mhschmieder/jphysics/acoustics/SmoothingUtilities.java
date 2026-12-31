@@ -30,9 +30,8 @@
  */
 package com.mhschmieder.jphysics.acoustics;
 
-import com.mhschmieder.jmath.MathConstants;
-import com.mhschmieder.jmath.MathUtilities;
-import org.apache.commons.math3.util.FastMath;
+import com.mhschmieder.jmath.util.MathConstants;
+import com.mhschmieder.jmath.util.XMath;
 
 public final class SmoothingUtilities extends Object {
 
@@ -116,11 +115,11 @@ public final class SmoothingUtilities extends Object {
                 powerRatioDb );
 
         // TODO: Review these variable names relative to usage.
-        final double windowCenter = FastMath.exp(
+        final double windowCenter = StrictMath.exp(
                 MathConstants.LN2 / ( octaveDivider * 2.0d ) );
-        final double lnWindowCenter = FastMath.log( windowCenter );
-        final double windowWidth = -MathUtilities.sqr( lnWindowCenter )
-                                   / FastMath.log( voltageRatio );
+        final double lnWindowCenter = StrictMath.log( windowCenter );
+        final double windowWidth = -XMath.square( lnWindowCenter )
+                                   / StrictMath.log( voltageRatio );
 
         // NOTE: The window's left and right edge bin indices might be
         // incorrectly named and may even be related to the smoothing table's
@@ -136,20 +135,20 @@ public final class SmoothingUtilities extends Object {
             final int windowRightEdgeBinIndex = binIndex + 15;
 
             final double referenceBin = frequencyBins[ binIndex ];
-            final double lnReferenceBin = FastMath.log( referenceBin );
+            final double lnReferenceBin = StrictMath.log( referenceBin );
 
             int smoothingIndex = 0;
             while ( ( windowLeftEdgeBinIndex < numberOfBins ) && (
                     windowLeftEdgeBinIndex < windowRightEdgeBinIndex ) ) {
                 final double windowBin
                         = frequencyBins[ windowLeftEdgeBinIndex ];
-                final double lnWindowBin = FastMath.log( windowBin );
+                final double lnWindowBin = StrictMath.log( windowBin );
 
                 final double lnF = lnWindowBin - lnReferenceBin;
 
-                final double e = -MathUtilities.sqr( lnF );
+                final double e = -XMath.square( lnF );
 
-                final double y = FastMath.exp( e / windowWidth );
+                final double y = StrictMath.exp( e / windowWidth );
 
                 smoothingTable[ binIndex ][ smoothingIndex ] = y;
 

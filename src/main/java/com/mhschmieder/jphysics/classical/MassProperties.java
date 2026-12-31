@@ -31,7 +31,7 @@
 package com.mhschmieder.jphysics.classical;
 
 import com.mhschmieder.jmath.geometry.euclidean.VectorUtilities;
-import org.apache.commons.math3.geometry.euclidean.threed.Vector3D;
+import org.hipparchus.geometry.euclidean.threed.Vector3D;
 
 /**
  * The coordinate/axis convention is the same as elsewhere in rigging:

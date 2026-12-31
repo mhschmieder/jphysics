@@ -37,4 +37,5 @@ module jphysics {
     requires commons.math3;
     requires jcommons;
     requires jmath;
+    requires hipparchus.geometry;
 }

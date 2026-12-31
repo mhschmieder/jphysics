@@ -30,8 +30,6 @@
  */
 package com.mhschmieder.jphysics.measure;
 
-import org.apache.commons.math3.util.FastMath;
-
 public final class AngleConversion {
 
     /**
@@ -53,12 +51,12 @@ public final class AngleConversion {
         double angleConverted = angle;
         if ( angleUnitOld == AngleUnit.DEGREES ) {
             if ( angleUnitNew == AngleUnit.RADIANS ) {
-                angleConverted = FastMath.toRadians( angle );
+                angleConverted = StrictMath.toRadians( angle );
             }
         }
         else if ( angleUnitOld == AngleUnit.RADIANS ) {
             if ( angleUnitNew == AngleUnit.DEGREES ) {
-                angleConverted = FastMath.toDegrees( angle );
+                angleConverted = StrictMath.toDegrees( angle );
             }
         }
 

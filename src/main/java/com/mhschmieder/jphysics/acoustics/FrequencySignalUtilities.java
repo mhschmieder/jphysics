@@ -31,10 +31,9 @@
 package com.mhschmieder.jphysics.acoustics;
 
 import com.mhschmieder.jcommons.text.NumberFormatUtilities;
-import com.mhschmieder.jmath.MathConstants;
-import com.mhschmieder.jmath.MathUtilities;
+import com.mhschmieder.jmath.util.AngleManager;
+import com.mhschmieder.jmath.util.MathConstants;
 import org.apache.commons.math3.complex.Complex;
-import org.apache.commons.math3.util.FastMath;
 
 import java.text.NumberFormat;
 
@@ -69,17 +68,17 @@ public final class FrequencySignalUtilities {
     // Convert magnitude (the square root of the sum of the squares of the real
     // and imaginary parts of a complex value) from linear to decibels.
     public static double convertMagnitudeToDecibels( final double magnitude ) {
-        return 20.0d * FastMath.log10( magnitude );
+        return 20.0d * StrictMath.log10( magnitude );
     }
 
     // Convert the power ratio from linear to decibels.
     public static double convertPowerRatioToDecibels( final double powerRatio ) {
-        return 10.0d * FastMath.log10( powerRatio );
+        return 10.0d * StrictMath.log10( powerRatio );
     }
 
     // Get the power ratio (decibels) from the voltage ratio (linear).
     public static double getPowerRatioDb( final double voltageRatio ) {
-        return 20.0d * FastMath.log10( voltageRatio );
+        return 20.0d * StrictMath.log10( voltageRatio );
     }
 
     // Get the voltage ratio (linear) from the power ratio (decibels).
@@ -88,7 +87,7 @@ public final class FrequencySignalUtilities {
     //
     // https://webaudio.github.io/Audio-EQ-Cookbook/Audio-EQ-Cookbook.txt
     public static double getVoltageRatio( final double powerRatioDb ) {
-        return FastMath.pow( 10.0d, powerRatioDb / 20.0d );
+        return StrictMath.pow( 10.0d, powerRatioDb / 20.0d );
     }
 
     // Get the peaking voltage ratio (linear) from the power ratio (decibels).
@@ -97,17 +96,17 @@ public final class FrequencySignalUtilities {
     //
     // https://webaudio.github.io/Audio-EQ-Cookbook/Audio-EQ-Cookbook.txt
     public static double getPeakingVoltageRatio( final double powerRatioDb ) {
-        return FastMath.pow( 10.0d, powerRatioDb / 40.0d );
+        return StrictMath.pow( 10.0d, powerRatioDb / 40.0d );
     }
 
     // Convert the magnitude from decibels to linear.
     public static double convertMagnitudeFromDecibels( final double magnitude ) {
-        return FastMath.pow( 10.0d, magnitude / 20.0d );
+        return StrictMath.pow( 10.0d, magnitude / 20.0d );
     }
 
     // Convert the power ratio from decibels to linear.
     public static double convertPowerRatioFromDecibels( final double powerRatioDb ) {
-        return FastMath.pow( 10.0d, powerRatioDb / 10.0d );
+        return StrictMath.pow( 10.0d, powerRatioDb / 10.0d );
     }
 
     // Normalize a frequency phase vector to [-180, +180] range.
@@ -153,7 +152,7 @@ public final class FrequencySignalUtilities {
 
     // Unwrap a single frequency phase value to the [-180, +180] range.
     public static double unwrapPhase( final double frequencyPhase ) {
-        return MathUtilities.normalizeAngleDegrees( frequencyPhase, 0.0d );
+        return AngleManager.normalizeAngleDegrees( frequencyPhase, 0.0d );
     }
 
     // Clean up a frequency phase vector to avoid flips between -180 and +180.
@@ -243,11 +242,11 @@ public final class FrequencySignalUtilities {
     public static double getCenterFrequencyByBandNumber( final int bandNumber,
                                                          final double octaveDivider ) {
         final double octaveDividerRatio = octaveDivider / 3.0d;
-        final int bandNumberAt1kHz = ( int ) FastMath.round(
+        final int bandNumberAt1kHz = ( int ) StrictMath.round(
                 octaveDividerRatio * 30.0d );
         final int numberOfFractionalOctaveBandsFrom1kHz = bandNumber
                                                           - bandNumberAt1kHz;
-        return 1000.0d * FastMath.pow( 2.0d,
+        return 1000.0d * StrictMath.pow( 2.0d,
                                        numberOfFractionalOctaveBandsFrom1kHz
                                        / octaveDivider );
     }

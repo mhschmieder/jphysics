@@ -30,13 +30,13 @@
  */
 package com.mhschmieder.jphysics.classical;
 
-import org.apache.commons.math3.geometry.euclidean.threed.Vector3D;
+import org.hipparchus.geometry.euclidean.threed.Vector3D;
 
 // NOTE: Mass Properties are measured, and thus are read-only.
 public interface MassComputable {
 
-    // NOTE: This is essentially a lookup method of COG's calculated off-line
-    // in SolidWorks, so it is thought of as a getter method vs. a calculator.
+    // NOTE: This is essentially a lookup method of COG's calculated off-line in
+    //  SolidWorks, so it is thought of as a getter method vs. a calculator.
     Vector3D getCogInObjectCoordinates();
 
     double getMassKg();
