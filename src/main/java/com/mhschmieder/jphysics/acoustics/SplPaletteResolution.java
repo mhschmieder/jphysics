@@ -32,7 +32,7 @@ package com.mhschmieder.jphysics.acoustics;
 
 import com.mhschmieder.jcommons.lang.Abbreviated;
 import com.mhschmieder.jcommons.lang.EnumUtilities;
-import com.mhschmieder.jmath.util.MathConstants;
+import com.mhschmieder.jmath.util.XMath;
 
 /**
  * This is an enumeration of possible resolution values for an SPL Palette. It
@@ -96,11 +96,11 @@ public enum SplPaletteResolution
                 break;
             case RES_2DB:
                 numberOfPaletteColors = ( int ) StrictMath.ceil(
-                        MathConstants.ONE_HALF * splRangeDb );
+                        XMath.ONE_HALF * splRangeDb );
                 break;
             case RES_3DB:
                 numberOfPaletteColors = ( int ) StrictMath.ceil(
-                        MathConstants.ONE_THIRD * splRangeDb );
+                        XMath.ONE_THIRD * splRangeDb );
                 break;
             default:
                 return 64;

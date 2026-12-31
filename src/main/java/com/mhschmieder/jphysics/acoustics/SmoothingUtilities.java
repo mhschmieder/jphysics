@@ -30,7 +30,6 @@
  */
 package com.mhschmieder.jphysics.acoustics;
 
-import com.mhschmieder.jmath.util.MathConstants;
 import com.mhschmieder.jmath.util.XMath;
 
 public final class SmoothingUtilities extends Object {
@@ -116,7 +115,7 @@ public final class SmoothingUtilities extends Object {
 
         // TODO: Review these variable names relative to usage.
         final double windowCenter = StrictMath.exp(
-                MathConstants.LN2 / ( octaveDivider * 2.0d ) );
+                XMath.LN2 / ( octaveDivider * 2.0d ) );
         final double lnWindowCenter = StrictMath.log( windowCenter );
         final double windowWidth = -XMath.square( lnWindowCenter )
                                    / StrictMath.log( voltageRatio );
