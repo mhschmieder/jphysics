@@ -31,7 +31,7 @@
 package com.mhschmieder.jphysics.acoustics;
 
 import com.mhschmieder.jcommons.text.NumberFormatUtilities;
-import com.mhschmieder.jmath.util.AngleManager;
+import com.mhschmieder.jmath.util.AngleManagement;
 import com.mhschmieder.jmath.util.MathConstants;
 import org.apache.commons.math3.complex.Complex;
 
@@ -152,7 +152,7 @@ public final class FrequencySignalUtilities {
 
     // Unwrap a single frequency phase value to the [-180, +180] range.
     public static double unwrapPhase( final double frequencyPhase ) {
-        return AngleManager.normalizeAngleDegrees( frequencyPhase, 0.0d );
+        return AngleManagement.normalizeAngleDegrees( frequencyPhase, 0.0d );
     }
 
     // Clean up a frequency phase vector to avoid flips between -180 and +180.
