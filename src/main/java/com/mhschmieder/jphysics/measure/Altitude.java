@@ -39,10 +39,11 @@ public enum Altitude {
     MEDIUM,
     HIGH;
 
-    public static Altitude fromCanonicalString( final String altitudeCanonicalString ) {
+    public static Altitude fromCanonicalString(
+            final String altitudeCanonicalString ) {
         return ( altitudeCanonicalString != null )
                ?
-               valueOf( altitudeCanonicalString.toUpperCase( Locale.ENGLISH ) )
+               valueOf( altitudeCanonicalString.toUpperCase( Locale.ROOT ) )
                : defaultValue();
     }
 
@@ -51,7 +52,7 @@ public enum Altitude {
     }
 
     public final String toCanonicalString() {
-        return toString().toLowerCase( Locale.ENGLISH );
+        return toString().toLowerCase( Locale.ROOT );
     }
 
     public final String toPresentationString( final DistanceUnit distanceUnit ) {

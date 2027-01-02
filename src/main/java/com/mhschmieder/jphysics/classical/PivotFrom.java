@@ -65,7 +65,7 @@ public enum PivotFrom
                  : "front".equalsIgnoreCase( canonicalPivotFrom )
                    ? FRONT
                    :
-                   valueOf( canonicalPivotFrom.toUpperCase( Locale.ENGLISH ) );
+                   valueOf( canonicalPivotFrom.toUpperCase( Locale.ROOT ) );
     }
 
     public static PivotFrom defaultValue() {
@@ -85,7 +85,7 @@ public enum PivotFrom
     }
 
     public final String toCanonicalString() {
-        return toString().toLowerCase( Locale.ENGLISH );
+        return toString().toLowerCase( Locale.ROOT );
     }
 
     @Override

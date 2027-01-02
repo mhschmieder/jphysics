@@ -30,7 +30,7 @@
  */
 package com.mhschmieder.jphysics.util;
 
-import com.mhschmieder.jcommons.text.NumberFormatUtilities;
+import com.mhschmieder.jcommons.text.NumberFormatting;
 import com.mhschmieder.jphysics.measure.AngleUnit;
 
 import java.text.NumberFormat;
@@ -51,7 +51,7 @@ public final class AngleFormatUtilities {
                                       final NumberFormat angleFormat,
                                       final AngleUnit angleUnit ) {
         final String formattedAngle =
-                NumberFormatUtilities.formatDouble( angle, angleFormat )
+                NumberFormatting.formatDouble( angle, angleFormat )
                 + angleUnit.abbreviation();
 
         return formattedAngle;
@@ -71,7 +71,7 @@ public final class AngleFormatUtilities {
                                                   ? formattedAngle.substring( 0,
                                                                               angleUnitIndex )
                                                   : formattedAngle;
-            final double angle = NumberFormatUtilities.parseDouble(
+            final double angle = NumberFormatting.parseDouble(
                     strippedFormattedAngle,
                     angleFormat );
 
@@ -80,7 +80,7 @@ public final class AngleFormatUtilities {
         catch ( final IndexOutOfBoundsException | NullPointerException e ) {
             e.printStackTrace();
 
-            final double angle = NumberFormatUtilities.parseDouble(
+            final double angle = NumberFormatting.parseDouble(
                     formattedAngle,
                     angleFormat );
 

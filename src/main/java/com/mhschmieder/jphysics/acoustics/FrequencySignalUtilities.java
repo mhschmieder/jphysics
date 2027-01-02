@@ -30,7 +30,7 @@
  */
 package com.mhschmieder.jphysics.acoustics;
 
-import com.mhschmieder.jcommons.text.NumberFormatUtilities;
+import com.mhschmieder.jcommons.text.NumberFormatting;
 import com.mhschmieder.jmath.util.AngleAdjust;
 import org.hipparchus.complex.Complex;
 
@@ -225,7 +225,7 @@ public final class FrequencySignalUtilities {
                 endIndex ).trim();
 
         // Use the locale formatting to determine the actual number.
-        final double frequency = NumberFormatUtilities.parseDouble(
+        final double frequency = NumberFormatting.parseDouble(
                 numericString,
                 numberParse );
 

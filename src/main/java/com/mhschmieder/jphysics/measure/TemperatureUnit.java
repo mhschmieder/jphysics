@@ -89,7 +89,7 @@ public enum TemperatureUnit
         //  units, as they are named after people.
         canonicalString = canonicalString.charAt( 0 )
                           + canonicalString.substring( 1 )
-                                           .toLowerCase( Locale.ENGLISH );
+                                           .toLowerCase( Locale.ROOT );
 
         return canonicalString;
     }
